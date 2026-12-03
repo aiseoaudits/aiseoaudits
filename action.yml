@@ -1,0 +1,47 @@
+name: AI SEO Audit
+description: Check that GPTBot, ClaudeBot and PerplexityBot can reach and read your site. Score, live crawler tests and fixes on every PR.
+author: AI SEO Audits
+branding:
+  icon: search
+  color: blue
+
+inputs:
+  url:
+    description: Domain or URL to audit, e.g. https://example.com or your preview deployment URL.
+    required: true
+  fail-under:
+    description: Fail the step when the score is below this number (0-100). 0 never fails.
+    default: '0'
+  fail-on-blocked-crawlers:
+    description: Fail the step when the server refuses any live AI crawler request (403, 429, 5xx…).
+    default: 'false'
+  comment:
+    description: Post the report as a pull request comment, updated in place on each run.
+    default: 'true'
+  live-tests:
+    description: Request the page as GPTBot, OAI-SearchBot, ClaudeBot and PerplexityBot.
+    default: 'true'
+  allow-private:
+    description: Allow localhost, private IPs and non-standard ports (a server started earlier in the job).
+    default: 'false'
+  github-token:
+    description: Token used to post the PR comment. Needs pull-requests write permission.
+    default: ${{ github.token }}
+
+outputs:
+  ok:
+    description: true if the site could be reached
+  score:
+    description: AI SEO score, 0-100
+  grade:
+    description: Letter grade, A-F
+  issues-high:
+    description: Number of high-priority issues
+  report-url:
+    description: Link to the full report on aiseoaudits.com (public sites only)
+  report-path:
+    description: Path to the JSON report file
+
+runs:
+  using: node24
+  main: dist/action.cjs

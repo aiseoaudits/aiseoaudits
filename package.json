@@ -1,0 +1,50 @@
+{
+  "name": "aiseoaudits",
+  "version": "1.0.0",
+  "description": "AI SEO audit from your terminal and CI: can GPTBot, ClaudeBot and PerplexityBot reach and read your site? robots.txt, live crawler tests, sitemaps, llms.txt, schema and more.",
+  "keywords": [
+    "ai seo",
+    "seo audit",
+    "geo",
+    "llms.txt",
+    "robots.txt",
+    "gptbot",
+    "claudebot",
+    "perplexitybot",
+    "ai crawlers",
+    "cli",
+    "github-action"
+  ],
+  "homepage": "https://aiseoaudits.com/docs/cli",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aiseoaudits/aiseoaudits.git"
+  },
+  "bugs": "https://github.com/aiseoaudits/aiseoaudits/issues",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "aiseoaudits": "dist/cli.cjs"
+  },
+  "files": [
+    "dist/cli.cjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/sync-engine.mjs && node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "cheerio": "^1.2.0",
+    "esbuild": "^0.27.0",
+    "fast-xml-parser": "^5.12.1",
+    "typescript": "^5.9.3",
+    "undici": "^7.30.3"
+  }
+}

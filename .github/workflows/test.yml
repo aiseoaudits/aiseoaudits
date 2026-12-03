@@ -1,0 +1,24 @@
+# Runs this repository's own Action against a public site on every push.
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./
+        id: audit
+        with:
+          url: example.com
+      - run: echo "score=${{ steps.audit.outputs.score }} grade=${{ steps.audit.outputs.grade }}"
+  cli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: npm ci && npm run build && npm run typecheck
+      - run: node dist/cli.cjs example.com --json --no-live > report.json && node -e "const r=require('./report.json'); if(!r.ok||typeof r.score!=='number') process.exit(1)"

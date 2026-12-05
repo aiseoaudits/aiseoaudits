@@ -11,7 +11,7 @@ import dns from 'node:dns';
 import net from 'node:net';
 import { Agent, fetch as ufetch } from 'undici';
 
-export const BOT_UA = 'Mozilla/5.0 (compatible; AISEOAuditsBot/1.0; +https://aiseoaudits.com/docs/bot)';
+export const BOT_UA = 'AISEOAuditsBot/1.0 (+https://aiseoaudits.com/docs/bot)';
 
 /**
  * Process-wide settings. The web server never changes them. The CLI sets allowPrivate when the user
